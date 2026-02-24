@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/* ============= FIAM FUTURISTIC PREMIUM THEME ============= */
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --font-accent: 'Orbitron', sans-serif;
+
+  /* Carbon Black Theme Palette */
+  --color-background: #0A0A0B;
+  --color-surface: #111214;
+  --color-card: #16181D;
+  --color-border: #262A30;
+
+  --color-text-primary: #F5F7FA;
+  --color-text-secondary: #9AA0A6;
+  --color-text-muted: #52525B;
+
+  --color-accent: #3B82F6;
+  --color-accent-hover: #22D3EE;
+  --color-highlight: #C0C4CC;
+  --color-neon-blue: #3B82F6;
+  --color-neon-cyan: #22D3EE;
+
+  /* Restoring standard colors */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-zinc-950: #0A0A0B;
+  --color-zinc-900: #111214;
+  --color-zinc-800: #16181D;
+  --color-zinc-700: #262A30;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  --font-inter: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-orbitron: 'Orbitron', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(circle at center, rgba(10, 10, 11, 0.8) 0%, rgba(10, 10, 11, 0.95) 100%),
+    url('/public/assets/hero-bg.jpg');
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+
+/* ============= CARBON DARK UTILITIES ============= */
+
+.glass-panel {
+  background: rgba(22, 24, 29, 0.7);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid var(--color-border);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(22, 24, 29, 0.8) 0%, rgba(22, 24, 29, 0.4) 100%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--color-border);
+}
+
+.premium-shadow {
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+/* ============= BUTTONS ============= */
+
+.btn-premium {
+  @apply relative overflow-hidden px-5 py-2.5 bg-accent text-white font-bold uppercase tracking-[0.2em] text-[9px] transition-all duration-500 hover:tracking-[0.25em] active:scale-95 hover:bg-accent-hover rounded-sm;
+}
+
+.btn-premium:hover {
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+}
+
+.btn-premium-outline {
+  @apply relative overflow-hidden px-5 py-2.5 bg-transparent text-white border border-white/10 font-bold uppercase tracking-[0.2em] text-[9px] transition-all duration-500 hover:bg-white hover:text-black hover:border-white rounded-sm;
+}
+
+/* ============= ANIMATIONS ============= */
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.02) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+/* ============= SCROLLBAR ============= */
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}

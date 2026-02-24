@@ -1,0 +1,124 @@
+:root {
+    --pcard-height: 400px;
+    --pcard-width: 100%;
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.product-pop-card {
+    width: 100%;
+    height: var(--pcard-height);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.p-cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 24px;
+}
+
+.p-wrapper {
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transform-style: preserve-3d;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.product-pop-card:hover .p-wrapper {
+    transform: rotateX(25deg) translateY(-15px);
+    box-shadow: 0 40px 60px -15px rgba(0, 0, 0, 0.7);
+}
+
+.p-wrapper::before,
+.p-wrapper::after {
+    content: "";
+    opacity: 0;
+    width: 100%;
+    height: 80px;
+    transition: all 0.6s ease;
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+    border-radius: 24px;
+    z-index: 2;
+}
+
+.p-wrapper::before {
+    top: 0;
+    height: 100%;
+    background-image: linear-gradient(to top,
+            transparent 46%,
+            rgba(12, 13, 19, 0.5) 68%,
+            rgba(12, 13, 19) 97%);
+}
+
+.p-wrapper::after {
+    bottom: 0;
+    opacity: 1;
+    background-image: linear-gradient(to bottom,
+            transparent 46%,
+            rgba(12, 13, 19, 0.5) 68%,
+            rgba(12, 13, 19) 97%);
+}
+
+.product-pop-card:hover .p-wrapper::before,
+.product-pop-card:hover .p-wrapper::after {
+    opacity: 1;
+}
+
+.product-pop-card:hover .p-wrapper::after {
+    height: 140px;
+}
+
+.p-character {
+    width: 100%;
+    max-height: 130%;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    position: absolute;
+    z-index: 20;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    pointer-events: none;
+    transform: translate3d(0, 20px, 0);
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.8));
+    object-fit: contain;
+}
+
+.product-pop-card:hover .p-character {
+    opacity: 1;
+    transform: translate3d(0, -80px, 150px);
+}
+
+.p-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    z-index: 30;
+    transform: translateZ(20px);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.product-pop-card:hover .p-info {
+    transform: translate3d(0, -20px, 40px);
+}

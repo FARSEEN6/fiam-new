@@ -1,0 +1,238 @@
+.brand-hero-swiper-container {
+    width: 100vw;
+    height: 100vh;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    color: #000;
+}
+
+.brand-hero-logo {
+    position: absolute;
+    top: 60px;
+    left: 80px;
+    z-index: 100;
+}
+
+.brand-hero-logo img {
+    height: 32px;
+    filter: brightness(0);
+}
+
+.brand-hero-swiper {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-hero-slide {
+    display: flex;
+    flex-direction: row;
+    /* Side by side */
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 100px;
+    background: #fff;
+    transition: opacity 1s ease;
+}
+
+.brand-hero-slide-content {
+    position: relative;
+    z-index: 20;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    pointer-events: none;
+}
+
+/* Typography matching the screenshot */
+.brand-hero-info h2 {
+    font-size: 4rem;
+    font-weight: 950;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    line-height: 0.95;
+    margin: 0;
+}
+
+.brand-hero-info p {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.7;
+    max-width: 450px;
+}
+
+.brand-hero-price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ddd;
+    letter-spacing: -1.5px;
+}
+
+.brand-hero-explore-btn {
+    pointer-events: auto;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    width: fit-content;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+/* Image styling - larger and aligned right */
+.brand-hero-slide-img {
+    position: relative;
+    width: 55%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-hero-slide-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.8s ease;
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.1));
+}
+
+.brand-hero-slide-img-blur {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140%;
+    height: 140%;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.brand-hero-slide-img-blur img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(80px);
+}
+
+/* SWIPER STATE ANIMATIONS - SCOPED TO HERO */
+
+.brand-hero-swiper .swiper-slide {
+    opacity: 0;
+    filter: blur(20px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brand-hero-swiper .swiper-slide-active {
+    opacity: 1 !important;
+    filter: blur(0) !important;
+}
+
+/* Neighbors visibility - slightly visible and blurred */
+.brand-hero-swiper .swiper-slide-next,
+.brand-hero-swiper .swiper-slide-prev {
+    opacity: 0.15;
+    filter: blur(15px);
+}
+
+/* Image Movement on Active */
+.swiper-slide-active .brand-hero-slide-img {
+    transform: scale(1.15);
+    /* Increased scale */
+}
+
+.swiper-slide-active .brand-hero-slide-img-blur {
+    opacity: 0.12;
+}
+
+/* Hover effect on explore */
+.brand-hero-explore-btn:hover svg {
+    transform: translate(3px, -3px);
+    transition: transform 0.3s ease;
+}
+
+/* Fade in for text items when active */
+.swiper-slide-active .brand-hero-info h2,
+.swiper-slide-active .brand-hero-info p,
+.swiper-slide-active .brand-hero-price,
+.swiper-slide-active .brand-hero-explore-btn {
+    animation: slideInLeftFade 1s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInLeftFade {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.brand-hero-info p {
+    animation-delay: 0.15s;
+}
+
+.brand-hero-price {
+    animation-delay: 0.3s;
+}
+
+.brand-hero-explore-btn {
+    animation-delay: 0.45s;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .brand-hero-slide {
+        padding: 0 50px;
+    }
+
+    .brand-hero-info h2 {
+        font-size: 2.5rem;
+    }
+
+    .brand-hero-logo {
+        top: 40px;
+        left: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brand-hero-slide {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 0 30px;
+    }
+
+    .brand-hero-slide-content {
+        width: 100%;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .brand-hero-info p {
+        max-width: 100%;
+    }
+
+    .brand-hero-slide-img {
+        width: 100%;
+        height: 40%;
+    }
+
+    .brand-hero-explore-btn {
+        margin: 0 auto;
+    }
+}
